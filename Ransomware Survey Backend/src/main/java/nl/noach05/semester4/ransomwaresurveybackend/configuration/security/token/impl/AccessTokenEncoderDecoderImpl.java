@@ -33,8 +33,8 @@ public class AccessTokenEncoderDecoderImpl implements AccessTokenEncoder, Access
     @Override
     public String encode(AccessToken accessToken) {
         Map<String, Object> claimsMap = new HashMap<>();
-        if (accessToken.getEmployeeId() != null) {
-            claimsMap.put("employeeId", accessToken.getEmployeeId());
+        if (accessToken.getUserId() != null) {
+            claimsMap.put("employeeId", accessToken.getUserId());
         }
 
         Instant now = Instant.now();
