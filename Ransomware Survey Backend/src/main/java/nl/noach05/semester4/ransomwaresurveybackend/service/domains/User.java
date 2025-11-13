@@ -21,7 +21,7 @@ import java.util.UUID;
 @Table(name = "users")
 public class User {
     @Id
-    @Column(name = "userId")
+    @Column(name = "id")
     public UUID userId;
 
     @NotBlank
