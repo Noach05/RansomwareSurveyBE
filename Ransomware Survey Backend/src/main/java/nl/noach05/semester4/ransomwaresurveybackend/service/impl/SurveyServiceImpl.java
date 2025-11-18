@@ -7,6 +7,8 @@ import nl.noach05.semester4.ransomwaresurveybackend.service.SurveyService;
 import nl.noach05.semester4.ransomwaresurveybackend.service.domains.Survey;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 @Transactional
 @RequiredArgsConstructor
@@ -14,6 +16,9 @@ public class SurveyServiceImpl implements SurveyService {
     private final SurveyRepository surveyRepository;
     @Override
     public void saveSurvey(Survey survey) {
+        if (survey.id == null) {
+            survey.id = UUID.randomUUID();
+        }
         surveyRepository.save(survey);
     }
 
