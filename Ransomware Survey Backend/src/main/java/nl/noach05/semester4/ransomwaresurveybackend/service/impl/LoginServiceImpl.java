@@ -1,5 +1,6 @@
 package nl.noach05.semester4.ransomwaresurveybackend.service.impl;
 
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import nl.noach05.semester4.ransomwaresurveybackend.configuration.security.token.AccessTokenEncoder;
 import nl.noach05.semester4.ransomwaresurveybackend.configuration.security.token.impl.AccessTokenImpl;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
 import java.util.Optional;
 
 @Service
+@Transactional
 @AllArgsConstructor
 public class LoginServiceImpl implements LoginService {
     private final UserRepository userRepository;

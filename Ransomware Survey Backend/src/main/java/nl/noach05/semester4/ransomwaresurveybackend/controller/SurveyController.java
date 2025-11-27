@@ -19,7 +19,7 @@ public class SurveyController {
     }
 
     @PutMapping
-    public ResponseEntity updateSurvey(@RequestBody Survey survey) {
+    public ResponseEntity<Survey> updateSurvey(@RequestBody Survey survey) {
         surveyService.updateSurvey(survey);
         return ResponseEntity.ok().build();
     }
