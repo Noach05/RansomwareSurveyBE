@@ -13,7 +13,9 @@ import java.util.UUID;
 @Transactional
 @RequiredArgsConstructor
 public class SurveyServiceImpl implements SurveyService {
+
     private final SurveyRepository surveyRepository;
+
     @Override
     public void saveSurvey(Survey survey) {
         if (survey.id == null) {
@@ -25,5 +27,10 @@ public class SurveyServiceImpl implements SurveyService {
     @Override
     public void updateSurvey(Survey survey) {
         surveyRepository.save(survey);
+    }
+
+    @Override
+    public Survey getSurveyById(UUID id) {
+        return surveyRepository.findById(id).orElse(null);
     }
 }
