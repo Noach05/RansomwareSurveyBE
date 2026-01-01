@@ -19,14 +19,6 @@ public class SurveyController {
 
     private final SurveyService surveyService;
 
-    /**
-     * Create a new survey response with an optional file upload (q4).
-     * Expects multipart/form-data:
-     *  - q1 (boolean)
-     *  - q2 (boolean)
-     *  - q3 (string)
-     *  - q4 (file, optional)
-     */
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Survey> createSurvey(
             @RequestParam("q1") Boolean q1,
@@ -51,10 +43,6 @@ public class SurveyController {
         return ResponseEntity.ok(survey);
     }
 
-    /**
-     * Download the uploaded file (q4) for a given survey id.
-     * Returns 404 if no survey or no file exists.
-     */
     @GetMapping("/{id}/file")
     public ResponseEntity<byte[]> downloadFile(@PathVariable UUID id) {
         Survey survey = surveyService.getSurveyById(id);
@@ -81,10 +69,6 @@ public class SurveyController {
                 .body(survey.q4File);
     }
 
-    /**
-     * Keep your update endpoint (JSON) if you still use it elsewhere.
-     * Note: this does NOT handle updating the file; it's only for q1/q2/q3 etc. as JSON.
-     */
     @PutMapping
     public ResponseEntity<Survey> updateSurvey(@RequestBody Survey survey) {
         surveyService.updateSurvey(survey);
