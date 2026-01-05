@@ -1,9 +1,6 @@
 package nl.noach05.semester4.ransomwaresurveybackend.service.domains;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,19 +15,28 @@ import java.util.UUID;
 @Entity
 @Table(name = "surveys")
 public class Survey {
+
     @Id
     @Column(name = "id")
     public UUID id;
 
-    @Column(name="q1")
+    @Column(name = "q1")
     public Boolean q1;
 
-    @Column(name="q2")
+    @Column(name = "q2")
     public Boolean q2;
 
-    @Column(name="q3")
+    @Column(name = "q3")
     public String q3;
 
-    @Column(name="q4")
-    public String q4;
+    // File upload (question 4)
+    @Column(name = "q4_filename")
+    public String q4Filename;
+
+    @Column(name = "q4_content_type")
+    public String q4ContentType;
+
+    @Lob
+    @Column(name = "q4_file")
+    public byte[] q4File;
 }
